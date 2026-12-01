@@ -222,6 +222,7 @@ forecast_end_fmt <- format_report_date(forecast_end)
           " from the experimental cyanoHAB forecasting model based on CyAN satellite data. ",
           "The model provides weekly probabilities that the median surface chlorophyll a concentration is ≥12 µg/L. ",
           "Higher probabilities indicate greater likelihoods of bloom occurrence. ",
+          "(Note: EPA forecasting data are available through November 28, 2026.)",
           "For more information on harmful algal blooms in Oregon, visit the ",
           a(
             "Oregon DEQ",

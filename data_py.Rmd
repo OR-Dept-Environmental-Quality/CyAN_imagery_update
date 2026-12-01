@@ -27,7 +27,7 @@ field_lakes <- readxl::read_excel(paste0(data_path,"Resolvable_Lakes.xlsx"), she
 ```{r OceanData}
 library(curl)
 day_start <- paste0(max(data_chla$Year), sprintf("%03d", max(as.numeric(data_chla$Julian_day))+1))
-# day_start <- "2026310"
+# day_start <- "2026331"
 day_end <- dates %>% dplyr::filter(as.POSIXlt(Date) == as.POSIXlt(Sys.Date()-1)) %>% dplyr::pull(CyAN_File_NUM)
 hab_days <- as.character(seq(day_start, day_end))
 hab_days <- substr(hab_days, nchar(hab_days) - 2, nchar(hab_days))
@@ -41,7 +41,7 @@ fileNums <- dates %>%
   dplyr::pull(CyAN_File_NUM)
 
 # When the run breaks
-# fileNums <- c("2026312") # then go to for loop
+# fileNums <- c("2026333","2026334") # then go to for loop
 # REMEMBER: DO NOT RUN download_file_list <- list()
 # REMEMBER: RUN saveRDS(download_file_list, file = "download_file_list.rds")
 
@@ -95,7 +95,7 @@ download_file_list <- unlist(download_file_list)
 python_list <- paste0("download_file_list = [",
                       paste(sprintf('"%s"', download_file_list), collapse = ", "),
                       "]")
-# python_list <- "download_file_list = [\"2026315\"]" # + writeLines
+# python_list <- "download_file_list = [\"2026334\"]" # + writeLines
 
 writeLines(python_list, "download_list.py")
 
